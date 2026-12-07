@@ -33,20 +33,17 @@ address {
 .print-document {
   border: 1px solid #6f777b;
   box-shadow: 6px 6px 0 0 #dee0e2;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 35px;
   padding: 4% 6%;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 640px) {
   .print-document {
-    grid-template-columns: 1fr max-content;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1em;
+    grid-template-columns: 1fr [address-two]max-content;
     max-width: 720px;
-  }
-
-  .print-document .govuk-heading-m {
-    text-align: right;
   }
 }
 

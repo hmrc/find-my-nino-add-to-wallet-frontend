@@ -137,8 +137,8 @@
                             @Messages("label.hm_revenue_customs_ni_print.customs.pdf")
                         </fo:block>
                     </fo:block>
-                </fo:inline-container>
-                <fo:inline-container role="Div" inline-progression-dimension="76%">
+                </fo:inline-container><fo:inline-container
+                    role="Div" inline-progression-dimension="76%">
                     <fo:block role="H1"
                               text-align="end"
                               padding-before="10px"
@@ -168,8 +168,8 @@
                             <fo:block>@individualDetails.getPostCode.getOrElse("").toUpperCase</fo:block>
                         </fo:block>
                     </fo:block>
-                </fo:inline-container>
-                <fo:inline-container role="Div" inline-progression-dimension="37%">
+                </fo:inline-container><fo:inline-container
+                    role="Div" inline-progression-dimension="37%">
                     <fo:block>
                         <fo:block role="P">
                             <fo:block>
@@ -198,13 +198,7 @@
                             @Messages("label.contact_number")
                         </fo:block>
                         <fo:block role="P">
-                            <fo:basic-link color="#1F70B8"
-                                           external-destination='https://@Messages("label.www_gov_uk_hmrc")'
-                                           text-decoration="underline"
-                                           role="Link"
-                                           fox:alt-text="@Message("label.alt.www_gov_uk_hmrc")">
-                                @messages("label.www_gov_uk_hmrc")
-                            </fo:basic-link>
+                            @messages("label.www_gov_uk_hmrc")
                         </fo:block>
                     </fo:block>
                 </fo:inline-container>
@@ -236,8 +230,8 @@
                           padding-after="6px"
                           id="heading-h1-1-h2-1">
                     @Messages("label.your_national_insurance_number_is")
-                </fo:inline>
-                <fo:inline role="P"
+                </fo:inline><fo:inline
+                    role="Span"
                     font-size="20pt">
                     @individualDetails.nino.grouped(2).mkString(" ")
                 </fo:inline>
@@ -266,13 +260,7 @@
                                   padding-before="3px"
                                   role="LI">
                         <fo:list-item-label role="Lbl" end-indent="1em">
-                            <fo:block>
-                                <fo:inline>
-                                    <fo:wrapper role="artifact">
-                                        &#8226;
-                                    </fo:wrapper>
-                                </fo:inline>
-                            </fo:block>
+                            <fo:block>&#8226;</fo:block>
                         </fo:list-item-label>
                         <fo:list-item-body role="LBody" start-indent="2em">
                             <fo:block>
@@ -286,13 +274,7 @@
                                   padding-before="3px"
                                   role="LI">
                         <fo:list-item-label role="Lbl" end-indent="1em">
-                            <fo:block>
-                                <fo:inline>
-                                    <fo:wrapper role="artifact">
-                                        &#8226;
-                                    </fo:wrapper>
-                                </fo:inline>
-                            </fo:block>
+                            <fo:block>&#8226;</fo:block>
                         </fo:list-item-label>
                         <fo:list-item-body role="LBody" start-indent="2em">
                             <fo:block>
@@ -306,13 +288,7 @@
                                   padding-before="3px"
                                   role="LI">
                         <fo:list-item-label role="Lbl" end-indent="1em">
-                            <fo:block>
-                                <fo:inline>
-                                    <fo:wrapper role="artifact">
-                                        &#8226;
-                                    </fo:wrapper>
-                                </fo:inline>
-                            </fo:block>
+                            <fo:block>&#8226;</fo:block>
                         </fo:list-item-label>
                         <fo:list-item-body role="LBody" start-indent="2em">
                             <fo:block>
@@ -337,7 +313,7 @@
                         @Messages("label.letter.use.app.heading")
                     </fo:block>
                 </fo:block>
-                <fo:block role="P"
+                <fo:block role="Span"
                           space-after="5px"
                           padding-before="6px"
                           padding-after="6px">
@@ -359,11 +335,7 @@
                                   padding-before="3px"
                                   role="LI">
                         <fo:list-item-label role="Lbl" end-indent="1em">
-                            <fo:block>
-                                <fo:inline>
-                                    <fo:wrapper role="artifact">@( (idx + 1).toString + "." )</fo:wrapper>
-                                </fo:inline>
-                            </fo:block>
+                            <fo:block>@( (idx + 1).toString + "." )</fo:block>
                         </fo:list-item-label>
                         <fo:list-item-body role="LBody" start-indent="2em">
                             <fo:block>
@@ -385,7 +357,7 @@
                         @Messages("label.letter.child.trust.heading")
                     </fo:block>
                 </fo:block>
-                <fo:block role="P"
+                <fo:block role="Span"
                           space-after="5px"
                           padding-before="6px">
                     @Messages("label.letter.child.trust.p")
@@ -400,7 +372,7 @@
                             @Messages("label.letter.welsh.heading")
                         </fo:block>
                     </fo:block>
-                    <fo:block role="P"
+                    <fo:block role="Span"
                               padding-before="6px">
                         <fo:block>
                             @Messages("label.letter.welsh.p.pdf")
@@ -416,7 +388,7 @@
                         @Messages("label.letter.protect.heading")
                     </fo:block>
                 </fo:block>
-                <fo:block role="P"
+                <fo:block role="Span"
                           space-after="10px"
                           padding-before="6px"
                           padding-after="6px">

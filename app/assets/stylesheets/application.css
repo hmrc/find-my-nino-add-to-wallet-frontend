@@ -14,6 +14,10 @@ address {
   font-style: normal;
 }
 
+address + address {
+    margin-top: 1em;
+}
+
 .links-flex-row {
     display: flex;
     flex-direction: row;
@@ -40,11 +44,14 @@ address {
 @media (min-width: 640px) {
   .print-document {
       display: grid;
-      grid-template-columns: 1fr;
       gap: 1em;
-    grid-template-columns: 1fr [address-two]max-content;
-    max-width: 720px;
+      grid-template-columns: 1fr [address-two]max-content;
+      max-width: 720px;
   }
+
+    address + address {
+        margin-top: 0;
+    }
 }
 
 .print-header {
@@ -78,6 +85,10 @@ address {
     color: #28a197;
     margin-bottom: 5px;
     text-wrap: balance;
+}
+
+.print-document address:only-of-type {
+    grid-area: address-two;
 }
 
 @media print {

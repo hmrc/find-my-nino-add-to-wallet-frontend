@@ -4,7 +4,7 @@ object AppDependencies {
 
   private val mongoVersion     = "2.12.0"
   private val playVersion      = "play-30"
-  private val scaWrapperVersion = "6.2.0"
+  private val scaWrapperVersion = "6.4.0"
 
   val compile: Seq[ModuleID] = Seq(
     play.sbt.PlayImport.ws,
@@ -14,6 +14,7 @@ object AppDependencies {
     "org.apache.xmlgraphics"        % "fop-pdf-images"                              % "2.11",
     "org.typelevel"                %% "cats-core"                                   % "2.13.0",
     "uk.gov.hmrc"                  %% s"sca-wrapper-$playVersion"                   % scaWrapperVersion,
+    "uk.gov.hmrc"                  %% s"play-frontend-hmrc-$playVersion"            % "13.19.0",
     "com.google.auth"               % "google-auth-library-oauth2-http"             % "1.43.0",
     "com.auth0"                     % "java-jwt"                                    % "4.5.1",
     "com.fasterxml.jackson.module" %% "jackson-module-scala"                        % "2.21.2",

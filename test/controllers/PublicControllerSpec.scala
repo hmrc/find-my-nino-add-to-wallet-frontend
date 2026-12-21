@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,6 +18,7 @@ package controllers
 
 import base.SpecBase
 import connectors.FandFConnector
+import org.jsoup.Jsoup
 import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core.AuthConnector
 import util.Fixtures.buildFakeRequestWithAuth
@@ -39,12 +40,26 @@ class PublicControllerSpec extends SpecBase {
       ec
     )
 
-  "Calling PublicController.sessionTimeout" - {
+  "Calling PublicController.sessionTimeout must" - {
 
     "return 200" in {
+      val result = controller.sessionTimeout(buildFakeRequestWithAuth("GET"))
+      status(result) mustBe OK
+    }
 
-      val r = controller.sessionTimeout(buildFakeRequestWithAuth("GET"))
-      status(r) mustBe OK
+    "display the correct page title matching the H1 heading" in {
+      val result  = controller.sessionTimeout(buildFakeRequestWithAuth("GET"))
+      val doc     = Jsoup.parse(contentAsString(result))
+      val heading = doc.select("main h1").text()
+
+      heading mustBe "For your security, we signed you out"
+      doc.title() mustBe s"$heading - Personal tax account - GOV.UK"
+    }
+
+    "not display the sign out link" in {
+      val result = controller.sessionTimeout(buildFakeRequestWithAuth("GET"))
+
+      contentAsString(result) must not include "Sign out"
     }
   }
 }

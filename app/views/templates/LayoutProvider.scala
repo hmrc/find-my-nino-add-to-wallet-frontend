@@ -37,7 +37,7 @@ trait LayoutProvider {
     pageTitle: String,
     showBackLink: Boolean = true,
     timeout: Boolean = true,
-    showSignOut: Boolean = false,
+    showSignOut: Boolean = true,
     stylesheets: Option[Html] = None,
     fullWidth: Boolean = false,
     accountHome: Boolean = false,
@@ -95,7 +95,7 @@ class NewLayoutProvider @Inject() (
         else Some(BackLinkConfig.UrlBack(backLinkUrl)),
       serviceURLs = ServiceURLs(
         serviceUrl = Some("/personal-account"),
-        signOutUrl = Some(appConfig.signOutUrl)
+        signOutUrl = Option.when(showSignOut)(appConfig.signOutUrl)
       ),
       scripts = Seq(additionalScript()),
       styleSheets = stylesheets.toSeq :+ headBlock(),

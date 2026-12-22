@@ -28,7 +28,7 @@ import play.api.mvc.Results.{InternalServerError, Ok}
 import play.api.mvc.{ControllerComponents, Result}
 import services.{IndividualDetailsService, NPSService}
 import uk.gov.hmrc.domain.Nino
-import uk.gov.hmrc.http.{HeaderCarrier, UpstreamErrorResponse}
+import uk.gov.hmrc.http.HeaderCarrier
 import views.html.RedirectToPostalFormView
 import views.html.identity.TechnicalIssuesNoRetryView
 

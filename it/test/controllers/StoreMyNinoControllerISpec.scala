@@ -20,7 +20,6 @@ import base.IntegrationSpecBase
 import config.FrontendAppConfig
 import com.github.tomakehurst.wiremock.client.WireMock._
 import controllers.auth.requests.UserRequest
-import controllers.auth.routes
 import models.individualDetails.IndividualDetails
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
@@ -31,11 +30,8 @@ import play.api.test.FakeRequest
 import play.twirl.api.Html
 import uk.gov.hmrc.auth.core.{ConfidenceLevel, Enrolment, Enrolments}
 import uk.gov.hmrc.domain.Nino
-import uk.gov.hmrc.play.bootstrap.binders.RedirectUrl
 import util.Fixtures
 import views.html.StoreMyNinoView
-
-import java.net.URLDecoder
 
 class StoreMyNinoControllerISpec extends IntegrationSpecBase {
 
@@ -142,12 +138,7 @@ class StoreMyNinoControllerISpec extends IntegrationSpecBase {
       }
 
       "render the sign out link" in new LocalSetup {
-
-        val href: String = routes.AuthController
-          .signout(Some(RedirectUrl(frontendAppConfig.getFeedbackSurveyUrl(frontendAppConfig.defaultOrigin))), None)
-          .url
-
-        assertContainsLink(doc, "Sign Out", href)
+        assertContainsLink(doc, "Sign Out", frontendAppConfig.signOutUrl)
       }
     }
   }

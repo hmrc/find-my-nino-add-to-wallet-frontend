@@ -36,8 +36,6 @@ import uk.gov.hmrc.play.bootstrap.binders.RedirectUrl
 import util.Fixtures
 import views.html.AppleWalletView
 
-import java.net.URLDecoder
-
 class AppleWalletControllerISpec extends IntegrationSpecBase {
 
   val fakePassId       = "applePassId"
@@ -140,13 +138,15 @@ class AppleWalletControllerISpec extends IntegrationSpecBase {
         assertContainsLink(doc, "Profile and settings", "/personal-account/profile-and-settings")
       }
 
-      "render the sign out link" in new LocalSetup {
+      "" +
+        "" +
+        "render the sign out link" in new LocalSetup {
 
         val href: String = routes.AuthController
           .signout(Some(RedirectUrl(frontendAppConfig.getFeedbackSurveyUrl(frontendAppConfig.defaultOrigin))), None)
           .url
 
-        assertContainsLink(doc, "Sign Out", URLDecoder.decode(href, "UTF-8"))
+        assertContainsLink(doc, "Sign Out", href)
       }
     }
   }

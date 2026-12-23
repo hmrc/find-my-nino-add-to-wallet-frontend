@@ -147,7 +147,7 @@ class StoreMyNinoControllerISpec extends IntegrationSpecBase {
           .signout(Some(RedirectUrl(frontendAppConfig.getFeedbackSurveyUrl(frontendAppConfig.defaultOrigin))), None)
           .url
 
-        assertContainsLink(doc, "Sign Out", URLDecoder.decode(href, "UTF-8"))
+        assertContainsLink(doc, "Sign Out", href)
       }
     }
   }

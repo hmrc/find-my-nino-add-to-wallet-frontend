@@ -20,7 +20,6 @@ import base.IntegrationSpecBase
 import com.github.tomakehurst.wiremock.client.WireMock.*
 import config.FrontendAppConfig
 import controllers.auth.requests.UserRequest
-import controllers.auth.routes
 import models.individualDetails.IndividualDetails
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
@@ -32,11 +31,8 @@ import play.api.test.FakeRequest
 import play.twirl.api.Html
 import uk.gov.hmrc.auth.core.{ConfidenceLevel, Enrolment, Enrolments}
 import uk.gov.hmrc.domain.Nino
-import uk.gov.hmrc.play.bootstrap.binders.RedirectUrl
 import util.Fixtures
 import views.html.AppleWalletView
-
-import java.net.URLDecoder
 
 class AppleWalletControllerISpec extends IntegrationSpecBase {
 
@@ -140,13 +136,9 @@ class AppleWalletControllerISpec extends IntegrationSpecBase {
         assertContainsLink(doc, "Profile and settings", "/personal-account/profile-and-settings")
       }
 
+
       "render the sign out link" in new LocalSetup {
-
-        val href: String = routes.AuthController
-          .signout(Some(RedirectUrl(frontendAppConfig.getFeedbackSurveyUrl(frontendAppConfig.defaultOrigin))), None)
-          .url
-
-        assertContainsLink(doc, "Sign Out", URLDecoder.decode(href, "UTF-8"))
+        assertContainsLink(doc, "Sign Out", frontendAppConfig.signOutUrl)
       }
     }
   }

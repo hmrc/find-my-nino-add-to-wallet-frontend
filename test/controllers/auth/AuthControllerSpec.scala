@@ -38,14 +38,16 @@ class AuthControllerSpec extends SpecBase with MockitoSugar {
         val sentLocation = "http://example.com&origin=STORE_MY_NINO"
         val request      = FakeRequest(
           GET,
-          routes.AuthController.signout(Some(RedirectUrl(sentLocation)), Some(Origin("STORE_MY_NINO"))).url
+          routes.AuthController
+            .signout(Some(RedirectUrl(sentLocation)), Some(Origin("STORE_MY_NINO?useServiceNavigation")))
+            .url
         )
 
         val result = route(application, request).value
 
         status(result) mustEqual SEE_OTHER
         redirectLocation(result) mustBe Some(
-          "http://localhost:9553/bas-gateway/sign-out-without-state?continue=http://localhost:9514/feedback/STORE_MY_NINO"
+          "http://localhost:9553/bas-gateway/sign-out-without-state?continue=http://localhost:9514/feedback/STORE_MY_NINO%3FuseServiceNavigation"
         )
       }
     }

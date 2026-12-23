@@ -47,7 +47,7 @@ class AuthControllerSpec extends SpecBase with MockitoSugar {
 
         status(result) mustEqual SEE_OTHER
         redirectLocation(result) mustBe Some(
-          "http://localhost:9553/bas-gateway/sign-out-without-state?continue=http://localhost:9514/feedback/STORE_MY_NINO%3FuseServiceNavigation"
+          "http://localhost:9553/bas-gateway/sign-out-without-state?continue=http://localhost:9514/feedback/STORE_MY_NINO?useServiceNavigation"
         )
       }
     }

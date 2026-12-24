@@ -10,6 +10,8 @@ ThisBuild / majorVersion := 1
 ThisBuild / scalaVersion := "3.3.6"
 ThisBuild / scalafmtOnCompile := true
 
+ThisBuild / excludeDependencies += ExclusionRule("com.rabbitmq", "amqp-client")
+
 lazy val scoverageSettings =
   Seq(
     // Semicolon-separated list of regexs matching classes to exclude
@@ -53,7 +55,7 @@ lazy val root = (project in file("."))
       "-feature",
       "-language:noAutoTupling",
       "-Werror",
-      "-Wconf:msg=unused import&src=.*views/.*:s",
+      "-Wconf:msg=unused&src=.*views/.*:s",
       "-Wconf:msg=unused import&src=<empty>:s",
       "-Wconf:msg=unused&src=.*RoutesPrefix\\.scala:s",
       "-Wconf:msg=unused&src=.*Routes\\.scala:s",

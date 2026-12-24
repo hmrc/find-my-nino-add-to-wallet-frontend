@@ -23,15 +23,15 @@ implicit request: Request[_], messages: play.api.i18n.Messages)
 <section aria-label='@messages("label.your_national_insurance_number_letter_preview")' class="govuk-body print-document">
 
     <div class="print-header">
-        <img alt='@messages("label.hm_revenue_and_customs")' width="40" height="40" src="assets/images/HMRC-logo.svg"/>
+        <img alt='' width="40" height="40" src="assets/images/HMRC-logo.svg"/>
         <div class="govuk-!-font-size-24 hmrc-logo-text-wrapper">
             @messages("label.hm_revenue_customs_ni_print.revenue")<br>
             @Html(messages("label.hm_revenue_customs_ni_print.customs"))
         </div>
     </div>
-    <div class="govuk-heading-m govuk-!-margin-0">
+    <h2 class="govuk-heading-s govuk-!-margin-top-6">
         @messages("label.your_national_insurance_number")
-    </div>
+    </h2>
 
     @individualDetails.address.map { residentialAddress =>
         <address>
@@ -39,33 +39,27 @@ implicit request: Request[_], messages: play.api.i18n.Messages)
             @individualDetails.getAddressLines.map { line => <div>@line</div> }
             <div>@individualDetails.getPostCode.getOrElse("").toUpperCase</div>
         </address>
-    }.getOrElse(<address></address>)
+    }.getOrElse("")
 
 
-    <address class="govuk-!-padding-left-6">
+    <address>
         <div>@Html(messages("label.nic_eo_hmrc_address.line1"))</div>
         <div>@messages("label.nic_eo_hmrc_address.line2")</div>
         @if(messages.lang.language.equals("cy")) {
             <div>@messages("label.nic_eo_hmrc_address.line3")</div>
         }
         <div>@messages("label.nic_eo_hmrc_address.postcode")</div>
-        <p>@messages("label.phone_text")
-            <span class="govuk-!-margin-left-4">
-            @messages("label.contact_number")
-        </span>
-        </p>
-        <a class="govuk-link hide-for-print govuk-link--no-visited-state" href='https://@messages("label.www_gov_uk_hmrc")'>
-            @messages("label.www_gov_uk_hmrc")
-        </a>
+        <p>@messages("label.phone_text") @messages("label.contact_number")</p>
+        <p>@messages("label.www_gov_uk_hmrc")</p>
     </address>
 
     <div class="print-body">
-        <p>@individualDetails.getFullName</p>
+        <p class="govuk-!-margin-top-0">@individualDetails.getFullName</p>
         <p>@messages("label.letter.to.phone")</p>
-        <h2 class="insurance-number-text govuk-!-font-size-27 govuk-!-font-weight-bold govuk-!-margin-bottom-6">
+        <p class="insurance-number-text govuk-!-font-size-27 govuk-!-font-weight-bold govuk-!-margin-bottom-6">
             @messages("label.your_national_insurance_number_is")
             <span class="govuk-!-font-size-36"> @nino</span>
-        </h2>
+        </p>
         <div class="govuk-!-margin-bottom-9">
             <p>@messages("label.letter.important.paragraph")</p>
             <p>@messages("label.letter.need.if")</p>
@@ -86,10 +80,10 @@ implicit request: Request[_], messages: play.api.i18n.Messages)
             <p>@messages("label.letter.child.trust.p")</p>
             @if(messages.lang.language.equals("en")) {
                 <h3 class="govuk-heading-s">@messages("label.letter.welsh.heading")</h3>
-                <p>@Html(messages("label.letter.welsh.p"))</p>
+                <p>@messages("label.letter.welsh.p.pdf")</p>
             }
             <h3 class="govuk-heading-s">@messages("label.letter.protect.heading")</h3>
-            <p >@Html(messages("label.letter.protect.p"))</p>
+            <p>@messages("label.letter.protect.p.pdf")</p>
         </div>
 
         <p class="govuk-!-font-size-24 govuk-!-margin-top-20" id="available-information-text-relay">

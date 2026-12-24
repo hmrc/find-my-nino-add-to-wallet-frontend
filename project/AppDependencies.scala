@@ -8,16 +8,11 @@ object AppDependencies {
 
   val compile: Seq[ModuleID] = Seq(
     play.sbt.PlayImport.ws,
-    "uk.gov.hmrc"                  %% s"play-conditional-form-mapping-$playVersion" % "3.5.0",
     "uk.gov.hmrc.mongo"            %% s"hmrc-mongo-$playVersion"                    % mongoVersion,
     "org.apache.xmlgraphics"        % "fop"                                         % "2.12",
     "org.apache.xmlgraphics"        % "fop-pdf-images"                              % "2.12",
     "org.typelevel"                %% "cats-core"                                   % "2.13.0",
-    "uk.gov.hmrc"                  %% s"sca-wrapper-$playVersion"                   % scaWrapperVersion,
-    "com.google.auth"               % "google-auth-library-oauth2-http"             % "1.61.0",
-    "com.auth0"                     % "java-jwt"                                    % "4.6.2",
-    "com.fasterxml.jackson.module" %% "jackson-module-scala"                        % "2.23.1",
-    "com.google.api-client"         % "google-api-client"                           % "2.9.4"
+    "uk.gov.hmrc"                  %% s"sca-wrapper-$playVersion"                   % scaWrapperVersion
   )
 
   val test: Seq[ModuleID] = Seq(

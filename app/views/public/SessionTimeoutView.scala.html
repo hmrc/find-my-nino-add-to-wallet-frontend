@@ -1,5 +1,5 @@
 @*
- * Copyright 2024 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,8 +28,9 @@
 @()(implicit request: Request[_], frontendAppConfig: FrontendAppConfig, messages: play.api.i18n.Messages, ec: ExecutionContext)
 
 @layout(
-    pageTitle = titleNoForm(messages("label.sign_in")),
+    pageTitle = titleNoForm(messages("label.youve_been_signed_out")),
     showBackLink = false,
+    showSignOut = false,
     hideAccountMenu = true,
     disableSessionExpired = true
 ) {

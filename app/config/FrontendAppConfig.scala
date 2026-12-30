@@ -82,7 +82,7 @@ class FrontendAppConfig @Inject() (configuration: Configuration, servicesConfig:
   private lazy val identityVerificationPrefix: String =
     configuration.get[String]("external-url.identity-verification.prefix")
   lazy val identityVerificationUpliftUrl              = s"$identityVerificationHost/$identityVerificationPrefix/uplift"
-  val defaultOrigin: Origin                           = Origin("STORE_MY_NINO")
+  val defaultOrigin: Origin                           = Origin("STORE_MY_NINO?useServiceNavigation")
   lazy val saveYourNationalNumberFrontendHost: String =
     getExternalUrl("save-your-national-insurance-number-frontend")
 

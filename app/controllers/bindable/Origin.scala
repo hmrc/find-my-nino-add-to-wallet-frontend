@@ -26,7 +26,7 @@ case class Origin(origin: String) {
 
 object Origin {
 
-  private val Allowed = "^[\\w\\.-]{1,100}$".r
+  private val Allowed = "^[\\w\\.?-]{1,100}$".r
 
   val Default: Origin = Origin("unknown")
 
